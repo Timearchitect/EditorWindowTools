@@ -1,0 +1,21 @@
+{
+  "name": "com.timearchitect.EditorWindowTools",
+  "version": "0.1.1",
+  "displayName": "Editor Window Tool",
+  "description": "Editor utilities for general workflow improvements in Unity, including mass renaming, empty Gameobject cleaner, TMP_text font Size changer.",
+  "unity": "6000.3.3f1",
+  "author": {
+    "name": "Timearchitect",
+    "url": "https://github.com/Timearchitect/EditorWindowTools"
+  },
+  "keywords": [
+    "GameObject",
+    "tools",
+    "editor",
+    "Cleaning",
+    "utilities",
+    "workflow",
+    "unity",
+    "Grit"
+  ]
+}

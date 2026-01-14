@@ -38,7 +38,7 @@ public class AlrikTestTool : EditorWindow
         }
         GUILayout.Space(21);
         EditorGUILayout.LabelField("TESTEST");
-
+        EditorGUIUtility.DrawColorSwatch(new Rect(100, 30, 20, 20), Color.red);
         bool isDropped = EditorGUILayout.DropdownButton(new GUIContent("dropdown", EditorGUIUtility.IconContent("d_Profiler.Video").image as Texture2D), FocusType.Passive);
 
         if (isDropped)
@@ -52,9 +52,14 @@ public class AlrikTestTool : EditorWindow
                 GameObject[] gbs = GameObject.FindObjectsByType<GameObject>(FindObjectsSortMode.None);
                 for (int i = 0; i < gbs.Length; i++)
                 {
-                    string newName = "GameObject nr:" + i;
+                    Undo.RecordObject(gbs[i], "change name");
+
+                    string newName = "GameObject:!!!!!!" + i;
                     gbs[i].name = newName;
+
                     Debug.Log(newName);
+                    EditorUtility.SetDirty(gbs[i]);
+
                 }
 
             }
@@ -68,7 +73,7 @@ public class AlrikTestTool : EditorWindow
                         if (gbs[i].GetComponentCount() <= 1)  // transform räknas
                         {
                             Debug.LogError("deleted" + gbs[i].name);
-                            DestroyImmediate(gbs[i]);
+                            Undo.DestroyObjectImmediate(gbs[i]);   // denna har undo   // DestroyImmediate(gbs[i]);
                         }
 
                     }
@@ -91,21 +96,50 @@ public class AlrikTestTool : EditorWindow
     }
 
 
-   [Shortcut( "Tools/test2/Hello", KeyCode.F )]
-   private static void asd() =>  HelloWorld();
-   
+    [Shortcut("Tools/test2/Hello", KeyCode.F)]
+    private static void asd() => HelloWorld();
 
-   [Shortcut( "Timearchitect/Bookmarks/TextSizeChange", KeyCode.KeypadPlus ,  ShortcutModifiers.Alt  )]
+
+    [Shortcut("Timearchitect/Bookmarks/TextSizeChange", KeyCode.KeypadPlus, ShortcutModifiers.Alt)]
     private static void TextSizeChange()
     {
         {
-            GameObject[] gbs = GameObject.FindObjectsByType<GameObject>(FindObjectsSortMode.None);
+            GameObject[] gbs = GameObject.FindObjectsByType<GameObject>(FindObjectsSortMode.InstanceID);
+            var current = Selection.gameObjects.ToList();
+
             for (int i = gbs.Length - 1; i >= 0; i--)
             {
                 if (gbs[i].GetComponent<TMP_Text>())  // true when it has it
                 {
+                    current.Add(gbs[i]);
+                    Selection.SetActiveObjectWithContext(gbs[i], gbs[i].GetComponent<TMP_Text>());
+                    Undo.RecordObject(gbs[i].GetComponent<TMP_Text>(), "change font size");
                     gbs[i].GetComponent<TMP_Text>().fontSize = gbs[i].GetComponent<TMP_Text>().fontSize + 1;
+                    EditorUtility.SetDirty(gbs[i].GetComponent<TMP_Text>());
+                    //EditorGUIUtility.PingObject(gbs[i]);
+                    PingWithDelay(gbs[i] as GameObject, 0.01f * i); // 500 ms
+
                 }
+            }
+            Selection.objects = current.Distinct().ToArray();
+
+        }
+    }
+
+    static double startTime;
+
+    static void PingWithDelay(GameObject go, float delaySeconds)
+    {
+        startTime = EditorApplication.timeSinceStartup;
+
+        EditorApplication.update += Update;
+
+        void Update()
+        {
+            if (EditorApplication.timeSinceStartup - startTime >= delaySeconds)
+            {
+                EditorApplication.update -= Update;
+                EditorGUIUtility.PingObject(go);
             }
         }
     }
