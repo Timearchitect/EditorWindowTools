@@ -31,21 +31,21 @@ public class AlrikTestTool : EditorWindow
     [MenuItem("CONTEXT/Material/test")]
     public static void test2()
     {
-     EditorDialog.DisplayAlertDialog(
-            "CONTEXT PÅ MAT",
-            "TEST",
-            "k",
-            DialogIconType.Info);
+        EditorDialog.DisplayAlertDialog(
+               "CONTEXT PÅ MAT",
+               "TEST",
+               "k",
+               DialogIconType.Info);
     }
 
     [MenuItem("Assets/Material/test")]
     public static void test3()
     {
-     EditorDialog.DisplayAlertDialog(
-            "CONTEXT Asset",
-            "TEST",
-            "k",
-            DialogIconType.Info);
+        EditorDialog.DisplayAlertDialog(
+               "CONTEXT Asset",
+               "TEST",
+               "k",
+               DialogIconType.Info);
     }
 
     bool toogle = false;
@@ -463,6 +463,14 @@ public class AlrikTestTool : EditorWindow
                 EditorGUIUtility.PingObject(o);
             }
         }
+    }
+
+
+    private void skapaFIler()
+    {
+        string path = "Assets/Data/config.json";
+        System.IO.File.WriteAllText(path, "{}");
+        AssetDatabase.Refresh();
     }
 }
 #endif

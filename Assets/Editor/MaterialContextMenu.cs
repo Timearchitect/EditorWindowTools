@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System;
 using Codice.CM.Client.Differences;
+using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
@@ -74,6 +75,11 @@ public static class MaterialContextMenu
         Debug.Log($"  Material: {mat.name}, Shader: {mat.shader.name}");
     }
 
+    [MenuItem("CONTEXT/Material/Unlink all textures to Material",true,100)]
+    private static bool UnlinkTextures_Validate(MenuCommand command)
+    {
+        return Selection.activeObject is Material ||command.context is Material;
+    }
 
     [MenuItem("Assets/Timearchitect/Print Selected Asset Paths", false, 9999999)]
     private static void PrintSelectedPaths()
@@ -163,7 +169,7 @@ public static class MaterialContextMenu
                 return true;
         }
 
-        return Selection.objects != null && Selection.objects.Length > 0;
+        return false;
     }
 
 
